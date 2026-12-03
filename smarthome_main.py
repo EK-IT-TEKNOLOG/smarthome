@@ -21,7 +21,7 @@ import smarthome_misc as misc
 ########################################
 # CONFIGURATION
 splash_strings = [                     # Welcome splash screen text, 20 charcters wide on three lines
-        "KEA IT Teknolog 2024",
+        " EK IT Teknolog 2027",
         "Indlejrede Systemer ",
         "Smart Home Dashboard",
         "                    "]        # The fourth line will be replaced with the MAC address
@@ -131,13 +131,13 @@ def mac_addr_to_bstring(addr):
     
 def print_mac_addr_list():
     for i in range(MAX_NUMBER_RECEIVERS):
-        print("Receiver MAC address %2d : " % i, end = "")
+        print(f"Receiver MAC address {i:2d} : ", end = "")
         for j in range(6):             # Each entry takes six bytes
             byte = mac_addr_receiver[i][j]
             if j < 5:
-                print("%02X:" % byte, end = "")
+                print(f"{byte:02X}:", end = "")
             else:
-                print("%02X" % byte)   # Print the last byte without the trailing colon
+                print(f"{byte:02X}")   # Print the last byte without the trailing colon
 
 
 def write_defaults():
@@ -469,7 +469,7 @@ port_exp.gp_pullup(6, port_exp.ON)     # Enable pull-up on GP6, datasheet 1.6.7
 
 # Initialization done, now ready for use
 print_configuration()
-print("\nHi %s, time for some Smart Home fun?" % user_name)
+print(f"\nHi {user_name}, time for some Smart Home fun?")
 time.sleep(SPLASH_DELAY)
 lcd.preformat_screen()
 print("\nEnter   help   or   ?   for available commands\n")
