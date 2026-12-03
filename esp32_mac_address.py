@@ -17,8 +17,8 @@ if wlan.active():                      # Check if the WLAN is active
     
     print("The MAC address is: ", end = "")
     for i in range(5):
-        print("%02X:" % mac_address[i], end = "")
-    print("%02X" % mac_address[5])     # Print the last byte without the trailing colon
+        print(f"{mac_address[i]:02X}", end = "")
+    print(f"{mac_address[5]:02X}")     # Print the last byte without the trailing colon
 
 else:
      print("WLAN is not active")
